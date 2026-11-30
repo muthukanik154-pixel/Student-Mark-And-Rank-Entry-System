@@ -1,0 +1,217 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef3f9;
+    color: #222;
+}
+
+.page {
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* LOGIN */
+
+.login-box {
+    background: white;
+    max-width: 430px;
+    margin: 40px auto;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+.college-photo {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.login-box h2 {
+    font-size: 22px;
+    color: #123b75;
+}
+
+.login-box h3 {
+    color: #234c82;
+}
+
+.login-box p {
+    color: #555;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+.password-box {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.password-box input {
+    flex: 1;
+}
+
+.password-box button {
+    padding: 12px;
+    margin-bottom: 10px;
+    border: none;
+    background: #ddd;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.main-btn {
+    width: 100%;
+    background: #174d91;
+    color: white;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.main-btn:hover {
+    background: #0d3670;
+}
+
+.forgot {
+    color: #1455a1 !important;
+    cursor: pointer;
+    margin-top: 18px;
+}
+
+/* STUDENT HEADER */
+
+header {
+    background: #174d91;
+    color: white;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-radius: 12px;
+}
+
+.header-photo {
+    width: 130px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+header h2 {
+    font-size: 21px;
+    margin: 5px 0;
+}
+
+header h3, header h4 {
+    margin: 5px 0;
+}
+
+.logout-btn {
+    margin-left: auto;
+    background: #d93636;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+/* CONTENT */
+
+main {
+    max-width: 900px;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    margin-top: 20px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.card h2 {
+    color: #174d91;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background: #174d91;
+    color: white;
+}
+
+#result {
+    color: green;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .header-photo {
+        width: 100%;
+        height: 150px;
+    }
+
+    .logout-btn {
+        margin: auto;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .login-box {
+        margin: 10px auto;
+        padding: 18px;
+    }
+
+    .college-photo {
+        height: 150px;
+    }
+}

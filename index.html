@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Mark & Rank Entry System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="page">
+    <div class="login-box">
+        <img src="college.jpg" class="college-photo" alt="College">
+
+        <h2>Sri S. Ramasamy Naidu Memorial</h2>
+        <h3>Polytechnic College, Sattur</h3>
+        <p>Student Mark & Rank Entry System</p>
+
+        <input type="text" id="username" placeholder="Username">
+
+        <div class="password-box">
+            <input type="password" id="password" placeholder="Password">
+            <button type="button" onclick="togglePassword('password')">👁</button>
+        </div>
+
+        <button class="main-btn" onclick="login()">Login</button>
+
+        <p class="forgot" onclick="showResetPage()">Forgot Password?</p>
+    </div>
+</div>
+
+
+<!-- RESET PASSWORD PAGE -->
+<div id="resetPage" class="page hidden">
+    <div class="login-box">
+        <img src="college.jpg" class="college-photo" alt="College">
+
+        <h2>Reset Password</h2>
+
+        <input type="text" id="resetUsername" placeholder="Username">
+
+        <div class="password-box">
+            <input type="password" id="newPassword" placeholder="New Password">
+            <button type="button" onclick="togglePassword('newPassword')">👁</button>
+        </div>
+
+        <input type="password" id="confirmPassword" placeholder="Confirm Password">
+
+        <button class="main-btn" onclick="resetPassword()">Reset Password</button>
+
+        <p class="forgot" onclick="showLoginPage()">Back to Login</p>
+    </div>
+</div>
+
+
+<!-- STUDENT PAGE -->
+<div id="studentPage" class="page hidden">
+
+    <header>
+        <img src="college.jpg" class="header-photo" alt="College">
+
+        <div>
+            <h2>Sri S. Ramasamy Naidu Memorial Polytechnic College</h2>
+            <h3>Sattur - Department of Computer Science</h3>
+            <h4>Student Mark & Rank Entry System</h4>
+        </div>
+
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </header>
+
+    <main>
+
+        <!-- ADD STUDENT -->
+        <section class="card">
+            <h2>Add New Student</h2>
+
+            <input type="text" id="studentName" placeholder="Student Name">
+            <input type="text" id="regNo" placeholder="Register Number">
+
+            <h3>Subject Marks</h3>
+
+            <label>5G</label>
+            <input type="number" id="mark1" placeholder="5G Marks" min="0" max="100">
+
+            <label>Data Science</label>
+            <input type="number" id="mark2" placeholder="Data Science Marks" min="0" max="100">
+
+            <label>Project</label>
+            <input type="number" id="mark3" placeholder="Project Marks" min="0" max="100">
+
+            <button class="main-btn" onclick="addStudent()">Add Student</button>
+        </section>
+
+
+        <!-- STUDENT RESULT -->
+        <section class="card">
+            <h2>Student Result</h2>
+
+            <label>Select Student</label>
+            <select id="studentSelect" onchange="displayStudent()">
+                <option value="">Select Student</option>
+            </select>
+
+            <div id="resultArea" class="hidden">
+
+                <h3 id="resultName"></h3>
+                <p id="resultReg"></p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Marks</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="marksTable"></tbody>
+                </table>
+
+                <h3 id="total"></h3>
+                <h3 id="percentage"></h3>
+                <h3 id="rank"></h3>
+                <h3 id="result"></h3>
+
+                <hr>
+
+                <input type="email" id="email" placeholder="Enter Email Address">
+
+                <button class="main-btn" onclick="shareEmail()">Share Result via Email</button>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
