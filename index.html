@@ -3,62 +3,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Mark & Rank Entry System</title>
+    <title>SRNMPC Student Academic Portal</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <!-- LOGIN PAGE -->
-<div id="loginPage" class="page">
-    <div class="login-box">
-        <img src="college.jpg" class="college-photo" alt="College">
+<div id="loginPage" class="page auth-page">
 
-        <h2>Sri S. Ramasamy Naidu Memorial</h2>
-        <h3>Polytechnic College, Sattur</h3>
-        <p>Student Mark & Rank Entry System</p>
+    <div class="auth-left">
+        <img src="image.jpg" class="auth-bg" alt="College Photo">
 
-        <input type="text" id="username" placeholder="Username">
-
-        <div class="password-box">
-            <input type="password" id="password" placeholder="Password">
-            <button type="button" onclick="togglePassword('password')">👁</button>
+        <div class="photo-title">
+            <h1>SRNMPC Student</h1>
+            <h1>Academic Portal</h1>
         </div>
+    </div>
 
-        <button class="main-btn" onclick="login()">Login</button>
+    <div class="auth-right">
+        <div class="auth-card">
 
-        <p class="forgot" onclick="showResetPage()">Forgot Password?</p>
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('signin')">Sign In</button>
+                <button class="tab" onclick="showTab('signup')">Create Account</button>
+                <button class="tab" onclick="showTab('reset')">Reset Password</button>
+            </div>
+
+            <!-- SIGN IN -->
+            <div id="signinForm" class="auth-form">
+                <h2>Student Sign In</h2>
+                <p>Enter your username and password to access your marks dashboard.</p>
+
+                <label>Username</label>
+                <input type="text" id="username" placeholder="Enter username">
+
+                <label>Password</label>
+                <div class="password-box">
+                    <input type="password" id="password" placeholder="Enter password">
+                    <button type="button" onclick="togglePassword('password')">👁</button>
+                </div>
+
+                <button class="main-btn" onclick="login()">🔒 Sign In to Dashboard</button>
+
+                <div class="demo-box">
+                    <span>Demo account: <b>admin</b></span>
+                    <button onclick="fillDemo()">Fill Demo Credentials</button>
+                </div>
+            </div>
+
+            <!-- CREATE ACCOUNT -->
+            <div id="signupForm" class="auth-form hidden">
+                <h2>Create Student Account</h2>
+                <p>Create your username and password.</p>
+
+                <label>Username</label>
+                <input type="text" id="newUsername" placeholder="Create username">
+
+                <label>Password</label>
+                <input type="password" id="newUserPassword" placeholder="Create password">
+
+                <label>Confirm Password</label>
+                <input type="password" id="confirmUserPassword" placeholder="Confirm password">
+
+                <button class="main-btn" onclick="createAccount()">Create Account</button>
+            </div>
+
+            <!-- RESET PASSWORD -->
+            <div id="resetForm" class="auth-form hidden">
+                <h2>Reset Password</h2>
+                <p>Enter username and create a new password.</p>
+
+                <label>Username</label>
+                <input type="text" id="resetUsername" placeholder="Enter username">
+
+                <label>New Password</label>
+                <input type="password" id="newPassword" placeholder="New password">
+
+                <label>Confirm Password</label>
+                <input type="password" id="confirmPassword" placeholder="Confirm password">
+
+                <button class="main-btn" onclick="resetPassword()">Reset Password</button>
+            </div>
+
+        </div>
     </div>
 </div>
-
-
-<!-- RESET PASSWORD PAGE -->
-<div id="resetPage" class="page hidden">
-    <div class="login-box">
-        <img src="college.jpg" class="college-photo" alt="College">
-
-        <h2>Reset Password</h2>
-
-        <input type="text" id="resetUsername" placeholder="Username">
-
-        <div class="password-box">
-            <input type="password" id="newPassword" placeholder="New Password">
-            <button type="button" onclick="togglePassword('newPassword')">👁</button>
-        </div>
-
-        <input type="password" id="confirmPassword" placeholder="Confirm Password">
-
-        <button class="main-btn" onclick="resetPassword()">Reset Password</button>
-
-        <p class="forgot" onclick="showLoginPage()">Back to Login</p>
-    </div>
-</div>
-
 
 <!-- STUDENT PAGE -->
 <div id="studentPage" class="page hidden">
 
     <header>
-        <img src="college.jpg" class="header-photo" alt="College">
+        <img src="image.jpg" class="header-photo" alt="College">
 
         <div>
             <h2>Sri S. Ramasamy Naidu Memorial Polytechnic College</h2>
@@ -92,7 +127,6 @@
             <button class="main-btn" onclick="addStudent()">Add Student</button>
         </section>
 
-
         <!-- STUDENT RESULT -->
         <section class="card">
             <h2>Student Result</h2>
@@ -114,7 +148,6 @@
                             <th>Marks</th>
                         </tr>
                     </thead>
-
                     <tbody id="marksTable"></tbody>
                 </table>
 
@@ -130,7 +163,6 @@
                 <button class="main-btn" onclick="shareEmail()">Share Result via Email</button>
             </div>
         </section>
-
     </main>
 </div>
 
