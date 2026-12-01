@@ -5,7 +5,7 @@ let savedPassword = localStorage.getItem("appPassword") || "12345";
 // SUBJECTS
 const subjects = ["5G", "Data Science", "Project"];
 
-// DEMO STUDENTS
+// STUDENTS
 let defaultStudents = [
     { name: "Karthika.P", regno: "101", marks: [90, 95, 98] },
     { name: "Kalpana.S", regno: "102", marks: [85, 90, 95] },
@@ -15,37 +15,154 @@ let defaultStudents = [
 
 let students = JSON.parse(localStorage.getItem("students")) || defaultStudents;
 
+
+// TAB CHANGE
+function showTab(tab) {
+
+    document.getElementById("signinForm").classList.add("hidden");
+    document.getElementById("signupForm").classList.add("hidden");
+    document.getElementById("resetForm").classList.add("hidden");
+
+    document.querySelectorAll(".tab").forEach(button => {
+        button.classList.remove("active");
+    });
+
+    if (tab === "signin") {
+        document.getElementById("signinForm").classList.remove("hidden");
+        document.querySelectorAll(".tab")[0].classList.add("active");
+    }
+
+    if (tab === "signup") {
+        document.getElementById("signupForm").classList.remove("hidden");
+        document.querySelectorAll(".tab")[1].classList.add("active");
+    }
+
+    if (tab === "reset") {
+        document.getElementById("resetForm").classList.remove("hidden");
+        document.querySelectorAll(".tab")[2].classList.add("active");
+    }
+}
+
+
+// DEMO CREDENTIALS
+function fillDemo() {
+    document.getElementById("username").value = "admin";
+    document.getElementById("password").value = "12345";
+}
+
+
 // LOGIN
 function login() {
+
     let user = document.getElementById("username").value.trim();
     let pass = document.getElementById("password").value;
 
     if (user === savedUsername && pass === savedPassword) {
-        sessionStorage.setItem("loggedIn", "true");
 
         document.getElementById("loginPage").classList.add("hidden");
-        document.getElementById("resetPage").classList.add("hidden");
         document.getElementById("studentPage").classList.remove("hidden");
 
         refreshDropdown();
+
     } else {
-        alert("Wrong Username or Password!");
+        alert("Incorrect Username or Password!");
     }
 }
 
+
+// CREATE ACCOUNT
+function createAccount() {
+
+    let user = document.getElementById("newUsername").value.trim();
+    let pass = document.getElementById("newUserPassword").value;
+    let confirm = document.getElementById("confirmUserPassword").value;
+
+    if (user === "" || pass === "" || confirm === "") {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    if (pass.length < 5) {
+        alert("Password must have at least 5 characters!");
+        return;
+    }
+
+    if (pass !== confirm) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    savedUsername = user;
+    savedPassword = pass;
+
+    localStorage.setItem("appUsername", user);
+    localStorage.setItem("appPassword", pass);
+
+    alert("Account created successfully!");
+
+    document.getElementById("username").value = user;
+    document.getElementById("password").value = "";
+
+    showTab("signin");
+}
+
+
+// RESET PASSWORD
+function resetPassword() {
+
+    let user = document.getElementById("resetUsername").value.trim();
+    let pass = document.getElementById("newPassword").value;
+    let confirm = document.getElementById("confirmPassword").value;
+
+    if (user === "" || pass === "" || confirm === "") {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    if (user !== savedUsername) {
+        alert("Username does not exist!");
+        return;
+    }
+
+    if (pass.length < 5) {
+        alert("Password must have at least 5 characters!");
+        return;
+    }
+
+    if (pass !== confirm) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    savedPassword = pass;
+
+    localStorage.setItem("appPassword", pass);
+
+    alert("Password reset successfully!");
+
+    document.getElementById("username").value = savedUsername;
+    document.getElementById("password").value = "";
+
+    showTab("signin");
+}
+
+
 // LOGOUT
 function logout() {
-    sessionStorage.removeItem("loggedIn");
 
     document.getElementById("studentPage").classList.add("hidden");
     document.getElementById("loginPage").classList.remove("hidden");
+
+    showTab("signin");
 
     document.getElementById("username").value = "";
     document.getElementById("password").value = "";
 }
 
-// SHOW/HIDE PASSWORD
+
+// SHOW / HIDE PASSWORD
 function togglePassword(id) {
+
     let input = document.getElementById(id);
 
     if (input.type === "password") {
@@ -55,69 +172,22 @@ function togglePassword(id) {
     }
 }
 
-// FORGOT PASSWORD
-function showResetPage() {
-    document.getElementById("loginPage").classList.add("hidden");
-    document.getElementById("studentPage").classList.add("hidden");
-    document.getElementById("resetPage").classList.remove("hidden");
-}
 
-// BACK TO LOGIN
-function showLoginPage() {
-    document.getElementById("resetPage").classList.add("hidden");
-    document.getElementById("loginPage").classList.remove("hidden");
-}
-
-// RESET PASSWORD
-function resetPassword() {
-    let user = document.getElementById("resetUsername").value.trim();
-    let newPass = document.getElementById("newPassword").value;
-    let confirmPass = document.getElementById("confirmPassword").value;
-
-    if (user === "") {
-        alert("Enter Username!");
-        return;
-    }
-
-    if (user !== savedUsername) {
-        alert("Username not found!");
-        return;
-    }
-
-    if (newPass.length < 5) {
-        alert("Password must contain at least 5 characters!");
-        return;
-    }
-
-    if (newPass !== confirmPass) {
-        alert("Passwords do not match!");
-        return;
-    }
-
-    savedPassword = newPass;
-    localStorage.setItem("appPassword", savedPassword);
-
-    alert("Password reset successfully!");
-
-    document.getElementById("resetUsername").value = "";
-    document.getElementById("newPassword").value = "";
-    document.getElementById("confirmPassword").value = "";
-
-    showLoginPage();
-}
-
-// TOTAL
+// TOTAL MARKS
 function calculateTotal(student) {
     return student.marks.reduce((sum, mark) => sum + mark, 0);
 }
 
-// RANK
+
+// RANK CALCULATION
 function calculateRanks() {
+
     let sorted = [...students].sort(
         (a, b) => calculateTotal(b) - calculateTotal(a)
     );
 
     sorted.forEach((student, index) => {
+
         if (
             index > 0 &&
             calculateTotal(student) === calculateTotal(sorted[index - 1])
@@ -126,34 +196,46 @@ function calculateRanks() {
         } else {
             student.rank = index + 1;
         }
+
     });
 }
 
-// SAVE
+
+// SAVE STUDENTS
 function saveStudents() {
     localStorage.setItem("students", JSON.stringify(students));
 }
 
+
 // DROPDOWN
 function refreshDropdown() {
+
     calculateRanks();
 
     let select = document.getElementById("studentSelect");
+
     select.innerHTML = '<option value="">Select Student</option>';
 
     students.forEach((student, index) => {
+
         let option = document.createElement("option");
+
         option.value = index;
         option.textContent = student.name;
+
         select.appendChild(option);
+
     });
 
     saveStudents();
 }
 
-// DISPLAY
+
+// DISPLAY STUDENT
 function displayStudent() {
+
     let index = document.getElementById("studentSelect").value;
+
     let area = document.getElementById("resultArea");
 
     if (index === "") {
@@ -164,8 +246,11 @@ function displayStudent() {
     calculateRanks();
 
     let student = students[index];
+
     let total = calculateTotal(student);
+
     let percentage = (total / 300) * 100;
+
     let pass = student.marks.every(mark => mark >= 35);
 
     document.getElementById("resultName").textContent =
@@ -175,13 +260,16 @@ function displayStudent() {
         "Register Number: " + student.regno;
 
     let table = document.getElementById("marksTable");
+
     table.innerHTML = "";
 
     subjects.forEach((subject, i) => {
+
         let row = table.insertRow();
 
         row.insertCell(0).textContent = subject;
         row.insertCell(1).textContent = student.marks[i];
+
     });
 
     document.getElementById("total").textContent =
@@ -202,8 +290,10 @@ function displayStudent() {
     area.classList.remove("hidden");
 }
 
+
 // ADD STUDENT
 function addStudent() {
+
     let name = document.getElementById("studentName").value.trim();
     let regno = document.getElementById("regNo").value.trim();
 
@@ -246,9 +336,12 @@ function addStudent() {
     alert("Student Added Successfully!");
 }
 
-// EMAIL SHARE THROUGH GMAIL
+
+// SHARE RESULT THROUGH GMAIL
 function shareEmail() {
+
     let email = document.getElementById("email").value.trim();
+
     let index = document.getElementById("studentSelect").value;
 
     if (index === "") {
@@ -264,8 +357,11 @@ function shareEmail() {
     calculateRanks();
 
     let student = students[index];
+
     let total = calculateTotal(student);
+
     let percentage = (total / 300) * 100;
+
     let pass = student.marks.every(mark => mark >= 35);
 
     let message = "";
@@ -281,7 +377,7 @@ function shareEmail() {
         message += subject + ": " + student.marks[i] + "/100\n";
     });
 
-    message += "\nTotal: " + total + "/300\n";
+    message += "\nTotal Marks: " + total + "/300\n";
     message += "Percentage: " + percentage.toFixed(2) + "%\n";
     message += "Rank: " + student.rank + "\n";
     message += "Result: " + (pass ? "PASS" : "FAIL");
@@ -295,5 +391,6 @@ function shareEmail() {
     window.open(gmailURL, "_blank");
 }
 
-// INITIAL SETUP
+
+// INITIAL LOAD
 refreshDropdown();
