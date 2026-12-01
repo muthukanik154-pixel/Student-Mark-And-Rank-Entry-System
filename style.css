@@ -362,3 +362,11 @@ th {
         padding: 15px;
     }
 }
+.whatsapp-btn {
+    background: #25D366;
+    color: white;
+}
+
+.whatsapp-btn:hover {
+    background: #128C7E;
+}
