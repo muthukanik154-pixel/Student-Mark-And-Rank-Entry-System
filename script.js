@@ -390,7 +390,46 @@ function shareEmail() {
 
     window.open(gmailURL, "_blank");
 }
+// SHARE RESULT THROUGH WHATSAPP
+function shareWhatsApp() {
 
+    let index = document.getElementById("studentSelect").value;
+
+    if (index === "") {
+        alert("Please select a student!");
+        return;
+    }
+
+    calculateRanks();
+
+    let student = students[index];
+    let total = calculateTotal(student);
+    let percentage = (total / 300) * 100;
+    let pass = student.marks.every(mark => mark >= 35);
+
+    let message = "";
+
+    message += "*Sri S. Ramasamy Naidu Memorial Polytechnic College*\n";
+    message += "*Department of Computer Science*\n";
+    message += "*Student Mark Report*\n\n";
+
+    message += "Student Name: " + student.name + "\n";
+    message += "Register Number: " + student.regno + "\n\n";
+
+    subjects.forEach((subject, i) => {
+        message += subject + ": " + student.marks[i] + "/100\n";
+    });
+
+    message += "\nTotal: " + total + "/300\n";
+    message += "Percentage: " + percentage.toFixed(2) + "%\n";
+    message += "Rank: " + student.rank + "\n";
+    message += "Result: " + (pass ? "PASS" : "FAIL");
+
+    let whatsappURL =
+        "https://wa.me/?text=" + encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+}
 
 // INITIAL LOAD
 refreshDropdown();
