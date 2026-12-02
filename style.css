@@ -390,3 +390,25 @@ th {
         min-width: 750px;
     }
 }
+.delete-btn {
+    background: #dc3545;
+}
+
+.delete-btn:hover {
+    background: #b02a37;
+}
+
+#overallRankArea {
+    margin-top: 20px;
+    overflow-x: auto;
+}
+
+#overallRankTable tr:nth-child(even) {
+    background: #eef3f9;
+}
+
+@media (max-width: 800px) {
+    #overallRankArea table {
+        min-width: 750px;
+    }
+}
