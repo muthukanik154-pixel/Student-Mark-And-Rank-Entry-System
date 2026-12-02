@@ -433,3 +433,42 @@ function shareWhatsApp() {
 
 // INITIAL LOAD
 refreshDropdown();
+
+// OVERALL STUDENT RANK
+function showOverallRank() {
+
+    calculateRanks();
+
+    let sortedStudents = [...students].sort(
+        (a, b) => calculateTotal(b) - calculateTotal(a)
+    );
+
+    let table = document.getElementById("overallRankTable");
+    let area = document.getElementById("overallRankArea");
+
+    table.innerHTML = "";
+
+    sortedStudents.forEach(student => {
+
+        let total = calculateTotal(student);
+        let percentage = (total / 300) * 100;
+        let pass = student.marks.every(mark => mark >= 35);
+
+        let row = table.insertRow();
+
+        row.insertCell(0).textContent = student.rank;
+        row.insertCell(1).textContent = student.name;
+        row.insertCell(2).textContent = student.regno;
+        row.insertCell(3).textContent = student.marks[0];
+        row.insertCell(4).textContent = student.marks[1];
+        row.insertCell(5).textContent = student.marks[2];
+        row.insertCell(6).textContent = total + "/300";
+        row.insertCell(7).textContent = percentage.toFixed(2) + "%";
+        row.insertCell(8).textContent = pass ? "PASS" : "FAIL";
+    });
+
+    area.classList.remove("hidden");
+
+    saveStudents();
+}
+
