@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,7 +14,6 @@
 
     <div class="auth-left">
         <img src="image.jpg" class="auth-bg" alt="College Photo">
-
         <div class="photo-title">
             <h1>SRNMPC Student</h1>
             <h1>Academic Portal</h1>
@@ -29,10 +29,9 @@
                 <button class="tab" onclick="showTab('reset')">Reset Password</button>
             </div>
 
-            <!-- SIGN IN -->
             <div id="signinForm" class="auth-form">
                 <h2>Student Sign In</h2>
-                <p>Enter your username and password to access your marks dashboard.</p>
+                <p>Enter your username and password.</p>
 
                 <label>Username</label>
                 <input type="text" id="username" placeholder="Enter username">
@@ -51,7 +50,6 @@
                 </div>
             </div>
 
-            <!-- CREATE ACCOUNT -->
             <div id="signupForm" class="auth-form hidden">
                 <h2>Create Student Account</h2>
                 <p>Create your username and password.</p>
@@ -68,7 +66,6 @@
                 <button class="main-btn" onclick="createAccount()">Create Account</button>
             </div>
 
-            <!-- RESET PASSWORD -->
             <div id="resetForm" class="auth-form hidden">
                 <h2>Reset Password</h2>
                 <p>Enter username and create a new password.</p>
@@ -89,7 +86,7 @@
     </div>
 </div>
 
-<!-- STUDENT PAGE -->
+<!-- STUDENT DASHBOARD -->
 <div id="studentPage" class="page hidden">
 
     <header>
@@ -108,10 +105,13 @@
 
         <!-- ADD STUDENT -->
         <section class="card">
-            <h2>Add New Student</h2>
+            <h2>➕ Add New Student</h2>
 
-            <input type="text" id="studentName" placeholder="Student Name">
-            <input type="text" id="regNo" placeholder="Register Number">
+            <label>Student Name</label>
+            <input type="text" id="studentName" placeholder="Enter Student Name">
+
+            <label>Register Number</label>
+            <input type="text" id="regNo" placeholder="Enter Register Number">
 
             <h3>Subject Marks</h3>
 
@@ -124,12 +124,12 @@
             <label>Project</label>
             <input type="number" id="mark3" placeholder="Project Marks" min="0" max="100">
 
-            <button class="main-btn" onclick="addStudent()">Add Student</button>
+            <button class="main-btn" onclick="addStudent()">➕ Add Student</button>
         </section>
 
         <!-- STUDENT RESULT -->
         <section class="card">
-            <h2>Student Result</h2>
+            <h2>📋 Student Result</h2>
 
             <label>Select Student</label>
             <select id="studentSelect" onchange="displayStudent()">
@@ -137,7 +137,6 @@
             </select>
 
             <div id="resultArea" class="hidden">
-
                 <h3 id="resultName"></h3>
                 <p id="resultReg"></p>
 
@@ -160,13 +159,48 @@
 
                 <input type="email" id="email" placeholder="Enter Email Address">
 
-                <button class="main-btn" onclick="shareEmail()">Share Result via Email</button>
-                
+                <button class="main-btn" onclick="shareEmail()">
+                    📧 Share Result via Email
+                </button>
+
                 <button class="main-btn whatsapp-btn" onclick="shareWhatsApp()">
-    🟢 Share Result via WhatsApp
-</button>
+                    🟢 Share Result via WhatsApp
+                </button>
             </div>
         </section>
+
+        <!-- OVERALL STUDENT RANK -->
+        <section class="card">
+            <h2>🏆 Overall Student Ranking</h2>
+            <p>View the rank list of all students.</p>
+
+            <button class="main-btn" onclick="showOverallRank()">
+                🏆 View Overall Student Rank
+            </button>
+
+            <div id="overallRankArea" class="hidden">
+                <h3>Overall Rank List</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Student Name</th>
+                            <th>Register Number</th>
+                            <th>5G</th>
+                            <th>Data Science</th>
+                            <th>Project</th>
+                            <th>Total</th>
+                            <th>Percentage</th>
+                            <th>Result</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="overallRankTable"></tbody>
+                </table>
+            </div>
+        </section>
+
     </main>
 </div>
 
