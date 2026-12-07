@@ -1,367 +1,85 @@
+
 * {
     box-sizing: border-box;
 }
 
 body {
-    margin: 0;
     font-family: Arial, sans-serif;
     background: #eef3f9;
-    color: #222;
-}
-
-.page {
-    min-height: 100vh;
+    margin: 0;
     padding: 20px;
-}
-
-.hidden {
-    display: none !important;
-}
-
-/* LOGIN LAYOUT */
-
-.auth-page {
-    padding: 0;
-    display: flex;
-    min-height: 100vh;
-    background: white;
-}
-
-.auth-left {
-    width: 46%;
-    min-height: 100vh;
-    position: relative;
-    overflow: hidden;
-}
-
-.auth-bg {
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    object-fit: cover;
-    inset: 0;
-}
-
-.auth-left::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(0,0,0,0.15);
-}
-
-.photo-title {
-    position: absolute;
-    top: 12%;
-    width: 100%;
-    text-align: center;
-    z-index: 2;
-    color: white;
-    text-shadow: 2px 3px 5px black;
-}
-
-.photo-title h1 {
-    margin: 5px;
-    font-size: 36px;
-}
-
-/* LOGIN RIGHT SIDE */
-
-.auth-right {
-    width: 54%;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 35px;
-
-    background-image:
-        linear-gradient(
-            rgba(255,255,255,0.72),
-            rgba(255,255,255,0.72)
-        ),
-        url("image.jpg");
-
-    background-size: cover;
-    background-position: center;
-}
-
-.auth-card {
-    width: 100%;
-    max-width: 520px;
-}
-
-/* TABS */
-
-.tabs {
-    display: flex;
-    background: white;
-    border: 1px solid #d8e2dc;
-    border-radius: 14px;
-    padding: 5px;
-    margin-bottom: 22px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-}
-
-.tab {
-    flex: 1;
-    padding: 14px 5px;
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    border-radius: 10px;
-    font-size: 14px;
-}
-
-.tab.active {
-    background: #009966;
-    color: white;
-}
-
-/* FORM */
-
-.auth-form {
-    background: rgba(255,255,255,0.94);
-    border: 1px solid #dce5e0;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-}
-
-.auth-form h2 {
-    margin-top: 0;
     color: #222;
 }
 
-.auth-form p {
-    color: #66756d;
-    line-height: 1.6;
+h1, h2, h3 {
+    text-align: center;
+    color: #17365d;
 }
 
-.auth-form label {
-    display: block;
-    font-size: 13px;
-    margin-top: 12px;
-    font-weight: normal;
-    color: #34443b;
-}
-
-input, select {
-    width: 100%;
-    padding: 13px;
-    margin: 10px 0;
-    border: 1px solid #ccc;
-    border-radius: 7px;
-    font-size: 16px;
-}
-
-.auth-form input {
-    background: #f8faf9;
-    border: 1px solid #d1dfd7;
-}
-
-/* PASSWORD */
-
-.password-box {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-
-.password-box input {
-    flex: 1;
-}
-
-.password-box button {
-    padding: 12px;
-    margin-bottom: 10px;
-    border: none;
-    background: #ddd;
-    border-radius: 7px;
-    cursor: pointer;
-}
-
-/* BUTTON */
-
-.main-btn {
-    width: 100%;
-    background: #009966;
-    color: white;
-    padding: 13px;
-    border: none;
-    border-radius: 7px;
-    font-size: 16px;
-    cursor: pointer;
-    margin-top: 10px;
-}
-
-.main-btn:hover {
-    background: #007d54;
-}
-
-/* DEMO */
-
-.demo-box {
-    border-top: 1px solid #e1e8e4;
-    margin-top: 20px;
-    padding-top: 15px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 13px;
-    color: #66756d;
-    gap: 10px;
-}
-
-.demo-box button {
-    padding: 10px;
-    border: 1px solid #d1dfd7;
-    background: #f6faf8;
-    color: #00845a;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-/* STUDENT PAGE */
-
-header {
-    background: #174d91;
-    color: white;
-    padding: 15px;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    border-radius: 12px;
-}
-
-.header-photo {
-    width: 130px;
-    height: 90px;
-    object-fit: cover;
-    border-radius: 8px;
-}
-
-header h2 {
-    font-size: 21px;
-    margin: 5px 0;
-}
-
-header h3, header h4 {
-    margin: 5px 0;
-}
-
-.logout-btn {
-    margin-left: auto;
-    background: #d93636;
-    color: white;
-    padding: 12px 18px;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
-}
-
-/* MAIN */
-
-main {
-    max-width: 900px;
-    margin: auto;
-}
-
-.card {
+.container,
+#loginPage,
+#studentPage {
+    max-width: 1000px;
+    margin: 20px auto;
     background: white;
-    margin-top: 20px;
     padding: 25px;
     border-radius: 12px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
 }
 
-.card h2 {
-    color: #174d91;
-}
-
-label {
-    display: block;
-    margin-top: 10px;
-    font-weight: bold;
-}
-
-/* TABLE */
-
-table {
+input,
+select {
     width: 100%;
-    border-collapse: collapse;
-    margin-top: 15px;
-}
-
-th, td {
-    border: 1px solid #ccc;
     padding: 12px;
-    text-align: center;
+    margin: 8px 0 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
 }
 
-th {
-    background: #174d91;
+button {
+    padding: 12px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #2878c7;
     color: white;
+    font-size: 15px;
+    margin: 5px 0;
 }
 
-#result {
-    color: green;
+button:hover {
+    opacity: 0.9;
 }
 
-/* MOBILE */
-
-@media (max-width: 800px) {
-
-    .auth-page {
-        flex-direction: column;
-    }
-
-    .auth-left {
-        width: 100%;
-        min-height: 260px;
-        height: 260px;
-    }
-
-    .auth-right {
-        width: 100%;
-        min-height: auto;
-        padding: 20px 12px;
-    }
-
-    .photo-title h1 {
-        font-size: 27px;
-    }
-
-    .auth-form {
-        padding: 20px;
-    }
-
-    .tab {
-        font-size: 12px;
-        padding: 12px 3px;
-    }
-
-    .demo-box {
-        flex-direction: column;
-    }
-
-    header {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .header-photo {
-        width: 100%;
-        height: 150px;
-    }
-
-    .logout-btn {
-        margin: auto;
-    }
-
-    .card {
-        padding: 15px;
-    }
+.main-btn {
+    background: #17365d;
 }
+
+.edit-btn {
+    background: #2878c7;
+}
+
+.edit-btn:hover {
+    background: #1c5d9c;
+}
+
+.delete-btn {
+    background: #dc3545;
+}
+
+.delete-btn:hover {
+    background: #b02a37;
+}
+
+.cancel-btn {
+    background: #64748b;
+}
+
+.cancel-btn:hover {
+    background: #475569;
+}
+
 .whatsapp-btn {
     background: #25D366;
     color: white;
@@ -370,7 +88,37 @@ th {
 .whatsapp-btn:hover {
     background: #128C7E;
 }
-/* OVERALL RANK TABLE */
+
+.email-btn {
+    background: #e67e22;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th,
+td {
+    border: 1px solid #ccc;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background: #17365d;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #eef3f9;
+}
+
+tr:hover {
+    background: #dceeff;
+}
+
 #overallRankArea {
     margin-top: 20px;
     overflow-x: auto;
@@ -384,31 +132,45 @@ th {
     background: #dceeff;
 }
 
-/* MOBILE TABLE */
+.share-rank-buttons {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.result-box {
+    margin-top: 20px;
+    padding: 20px;
+    background: #f5f9ff;
+    border-radius: 8px;
+}
+
+.hidden {
+    display: none;
+}
+
 @media (max-width: 800px) {
+    body {
+        padding: 8px;
+    }
+
+    .container,
+    #loginPage,
+    #studentPage {
+        padding: 15px;
+    }
+
     #overallRankArea table {
         min-width: 750px;
     }
-}
-.delete-btn {
-    background: #dc3545;
-}
 
-.delete-btn:hover {
-    background: #b02a37;
-}
+    .share-rank-buttons {
+        grid-template-columns: 1fr;
+    }
 
-#overallRankArea {
-    margin-top: 20px;
-    overflow-x: auto;
-}
-
-#overallRankTable tr:nth-child(even) {
-    background: #eef3f9;
-}
-
-@media (max-width: 800px) {
-    #overallRankArea table {
-        min-width: 750px;
+    .main-btn {
+        font-size: 14px;
+        padding: 12px;
     }
 }
