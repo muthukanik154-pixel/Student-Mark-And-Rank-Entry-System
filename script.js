@@ -1,4 +1,6 @@
 
+"use strict";
+
 // LOGIN DETAILS
 let savedUsername = localStorage.getItem("appUsername") || "admin";
 let savedPassword = localStorage.getItem("appPassword") || "12345";
@@ -15,40 +17,46 @@ const defaultStudents = [
 ];
 
 // LOAD STUDENTS
-let students = JSON.parse(localStorage.getItem("students")) || defaultStudents;
+let students;
 
-// EDITING STUDENT INDEX
+try {
+    students = JSON.parse(localStorage.getItem("students"));
+
+    if (!Array.isArray(students)) {
+        students = defaultStudents.map(s => ({ ...s, marks: [...s.marks] }));
+    }
+} catch {
+    students = defaultStudents.map(s => ({ ...s, marks: [...s.marks] }));
+}
+
+// EDITING INDEX
 let editingStudentIndex = null;
 
 
 // TAB CHANGE
 function showTab(tab) {
-    document.getElementById("signinForm").classList.add("hidden");
-    document.getElementById("signupForm").classList.add("hidden");
-    document.getElementById("resetForm").classList.add("hidden");
-
-    document.querySelectorAll(".tab").forEach(button => {
-        button.classList.remove("active");
+    ["signinForm", "signupForm", "resetForm"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
     });
 
-    if (tab === "signin") {
-        document.getElementById("signinForm").classList.remove("hidden");
-        document.querySelectorAll(".tab")[0].classList.add("active");
-    }
+    document.querySelectorAll(".tab").forEach(btn => {
+        btn.classList.remove("active");
+    });
 
-    if (tab === "signup") {
-        document.getElementById("signupForm").classList.remove("hidden");
-        document.querySelectorAll(".tab")[1].classList.add("active");
-    }
+    const tabMap = {
+        signin: ["signinForm", 0],
+        signup: ["signupForm", 1],
+        reset: ["resetForm", 2]
+    };
 
-    if (tab === "reset") {
-        document.getElementById("resetForm").classList.remove("hidden");
-        document.querySelectorAll(".tab")[2].classList.add("active");
+    if (tabMap[tab]) {
+        document.getElementById(tabMap[tab][0]).classList.remove("hidden");
+        document.querySelectorAll(".tab")[tabMap[tab][1]].classList.add("active");
     }
 }
 
 
-// DEMO CREDENTIALS
+// DEMO LOGIN
 function fillDemo() {
     document.getElementById("username").value = "admin";
     document.getElementById("password").value = "12345";
@@ -57,13 +65,12 @@ function fillDemo() {
 
 // LOGIN
 function login() {
-    let user = document.getElementById("username").value.trim();
-    let pass = document.getElementById("password").value;
+    const user = document.getElementById("username").value.trim();
+    const pass = document.getElementById("password").value;
 
     if (user === savedUsername && pass === savedPassword) {
         document.getElementById("loginPage").classList.add("hidden");
         document.getElementById("studentPage").classList.remove("hidden");
-
         refreshDropdown();
     } else {
         alert("Incorrect Username or Password!");
@@ -73,11 +80,11 @@ function login() {
 
 // CREATE ACCOUNT
 function createAccount() {
-    let user = document.getElementById("newUsername").value.trim();
-    let pass = document.getElementById("newUserPassword").value;
-    let confirm = document.getElementById("confirmUserPassword").value;
+    const user = document.getElementById("newUsername").value.trim();
+    const pass = document.getElementById("newUserPassword").value;
+    const confirmPass = document.getElementById("confirmUserPassword").value;
 
-    if (user === "" || pass === "" || confirm === "") {
+    if (!user || !pass || !confirmPass) {
         alert("Please fill all fields!");
         return;
     }
@@ -87,7 +94,7 @@ function createAccount() {
         return;
     }
 
-    if (pass !== confirm) {
+    if (pass !== confirmPass) {
         alert("Passwords do not match!");
         return;
     }
@@ -109,11 +116,11 @@ function createAccount() {
 
 // RESET PASSWORD
 function resetPassword() {
-    let user = document.getElementById("resetUsername").value.trim();
-    let pass = document.getElementById("newPassword").value;
-    let confirm = document.getElementById("confirmPassword").value;
+    const user = document.getElementById("resetUsername").value.trim();
+    const pass = document.getElementById("newPassword").value;
+    const confirmPass = document.getElementById("confirmPassword").value;
 
-    if (user === "" || pass === "" || confirm === "") {
+    if (!user || !pass || !confirmPass) {
         alert("Please fill all fields!");
         return;
     }
@@ -128,7 +135,7 @@ function resetPassword() {
         return;
     }
 
-    if (pass !== confirm) {
+    if (pass !== confirmPass) {
         alert("Passwords do not match!");
         return;
     }
@@ -159,74 +166,80 @@ function logout() {
 
 // SHOW / HIDE PASSWORD
 function togglePassword(id) {
-    let input = document.getElementById(id);
-
+    const input = document.getElementById(id);
     input.type = input.type === "password" ? "text" : "password";
 }
 
 
-// CALCULATE TOTAL
+// TOTAL
 function calculateTotal(student) {
     return student.marks.reduce((sum, mark) => sum + Number(mark), 0);
 }
 
 
-// CALCULATE RANKS
+// RANK CALCULATION
 function calculateRanks() {
-    let sorted = [...students].sort(
+    const sorted = [...students].sort(
         (a, b) => calculateTotal(b) - calculateTotal(a)
     );
 
+    let previousTotal = null;
+    let previousRank = 0;
+
     sorted.forEach((student, index) => {
-        if (
-            index > 0 &&
-            calculateTotal(student) === calculateTotal(sorted[index - 1])
-        ) {
-            student.rank = sorted[index - 1].rank;
+        const total = calculateTotal(student);
+
+        if (total === previousTotal) {
+            student.rank = previousRank;
         } else {
             student.rank = index + 1;
         }
+
+        previousTotal = total;
+        previousRank = student.rank;
     });
 }
 
 
-// SAVE STUDENTS
+// SAVE
 function saveStudents() {
     localStorage.setItem("students", JSON.stringify(students));
 }
 
 
-// REFRESH STUDENT DROPDOWN
+// REFRESH DROPDOWN
 function refreshDropdown(selectedIndex = "") {
     calculateRanks();
 
-    let select = document.getElementById("studentSelect");
+    const select = document.getElementById("studentSelect");
     select.innerHTML = '<option value="">Select Student</option>';
 
     students.forEach((student, index) => {
-        let option = document.createElement("option");
+        const option = document.createElement("option");
         option.value = index;
-        option.textContent = student.name;
+        option.textContent = student.name + " (" + student.regno + ")";
         select.appendChild(option);
     });
 
-    select.value = String(selectedIndex);
+    select.value = selectedIndex === "" ? "" : String(selectedIndex);
 
     saveStudents();
 
-    // Update overall ranking if it is already visible
-    let rankArea = document.getElementById("overallRankArea");
+    if (selectedIndex !== "") {
+        displayStudent();
+    }
 
+    const rankArea = document.getElementById("overallRankArea");
     if (rankArea && !rankArea.classList.contains("hidden")) {
         showOverallRank();
     }
 }
 
 
-// DISPLAY INDIVIDUAL STUDENT RESULT
+// DISPLAY STUDENT RESULT
 function displayStudent() {
-    let index = document.getElementById("studentSelect").value;
-    let area = document.getElementById("resultArea");
+    const index = document.getElementById("studentSelect").value;
+    const area = document.getElementById("resultArea");
 
     if (index === "") {
         area.classList.add("hidden");
@@ -235,10 +248,15 @@ function displayStudent() {
 
     calculateRanks();
 
-    let student = students[Number(index)];
-    let total = calculateTotal(student);
-    let percentage = (total / 300) * 100;
-    let pass = student.marks.every(mark => mark >= 35);
+    const student = students[Number(index)];
+    if (!student) {
+        area.classList.add("hidden");
+        return;
+    }
+
+    const total = calculateTotal(student);
+    const percentage = total / 300 * 100;
+    const pass = student.marks.every(mark => Number(mark) >= 35);
 
     document.getElementById("resultName").textContent =
         "Student Name: " + student.name;
@@ -246,71 +264,61 @@ function displayStudent() {
     document.getElementById("resultReg").textContent =
         "Register Number: " + student.regno;
 
-    let table = document.getElementById("marksTable");
+    const table = document.getElementById("marksTable");
     table.innerHTML = "";
 
     subjects.forEach((subject, i) => {
-        let row = table.insertRow();
+        const row = table.insertRow();
         row.insertCell(0).textContent = subject;
         row.insertCell(1).textContent = student.marks[i];
     });
 
-    document.getElementById("total").textContent =
-        "Total Marks: " + total + "/300";
-
-    document.getElementById("percentage").textContent =
-        "Percentage: " + percentage.toFixed(2) + "%";
-
-    document.getElementById("rank").textContent =
-        "Rank: " + student.rank;
-
-    document.getElementById("result").textContent =
-        "Result: " + (pass ? "PASS" : "FAIL");
-
-    document.getElementById("result").style.color =
-        pass ? "green" : "red";
+    document.getElementById("total").textContent = "Total Marks: " + total + "/300";
+    document.getElementById("percentage").textContent = "Percentage: " + percentage.toFixed(2) + "%";
+    document.getElementById("rank").textContent = "Rank: " + student.rank;
+    document.getElementById("result").textContent = "Result: " + (pass ? "PASS" : "FAIL");
+    document.getElementById("result").style.color = pass ? "green" : "red";
 
     area.classList.remove("hidden");
 }
 
 
-// CLEAR ADD STUDENT FORM
+// CLEAR FORM
 function clearStudentForm() {
-    document.getElementById("studentName").value = "";
-    document.getElementById("regNo").value = "";
-    document.getElementById("mark1").value = "";
-    document.getElementById("mark2").value = "";
-    document.getElementById("mark3").value = "";
+    ["studentName", "regNo", "mark1", "mark2", "mark3"].forEach(id => {
+        document.getElementById(id).value = "";
+    });
 
     editingStudentIndex = null;
-
-    document.getElementById("addStudentBtn").textContent = "Add Student";
+    document.getElementById("addStudentBtn").textContent = "➕ Add Student";
 }
 
 
-// ADD OR UPDATE STUDENT
+// ADD / UPDATE STUDENT
 function addStudent() {
-    let name = document.getElementById("studentName").value.trim();
-    let regno = document.getElementById("regNo").value.trim();
+    const name = document.getElementById("studentName").value.trim();
+    const regno = document.getElementById("regNo").value.trim();
 
-    let m1 = document.getElementById("mark1").value;
-    let m2 = document.getElementById("mark2").value;
-    let m3 = document.getElementById("mark3").value;
+    const rawMarks = [
+        document.getElementById("mark1").value,
+        document.getElementById("mark2").value,
+        document.getElementById("mark3").value
+    ];
 
-    if (name === "" || regno === "" || m1 === "" || m2 === "" || m3 === "") {
+    if (!name || !regno || rawMarks.some(mark => mark === "")) {
         alert("Please fill all fields!");
         return;
     }
 
-    let marks = [Number(m1), Number(m2), Number(m3)];
+    const marks = rawMarks.map(Number);
 
     if (marks.some(mark => !Number.isFinite(mark) || mark < 0 || mark > 100)) {
         alert("Marks must be between 0 and 100!");
         return;
     }
 
-    let duplicate = students.some((student, index) =>
-        student.regno.toLowerCase() === regno.toLowerCase() &&
+    const duplicate = students.some((student, index) =>
+        String(student.regno).toLowerCase() === regno.toLowerCase() &&
         index !== editingStudentIndex
     );
 
@@ -323,31 +331,17 @@ function addStudent() {
 
     if (editingStudentIndex !== null) {
         selectedIndex = editingStudentIndex;
-
-        students[editingStudentIndex] = {
-            name: name,
-            regno: regno,
-            marks: marks
-        };
-
-        alert("Student Details Updated Successfully!");
+        students[selectedIndex] = { name, regno, marks };
+        alert("Student Updated Successfully!");
     } else {
-        students.push({
-            name: name,
-            regno: regno,
-            marks: marks
-        });
-
+        students.push({ name, regno, marks });
         selectedIndex = students.length - 1;
-
         alert("Student Added Successfully!");
     }
 
     clearStudentForm();
     refreshDropdown(selectedIndex);
 
-    document.getElementById("resultArea").classList.add("hidden");
-    document.getElementById("studentSelect").value = "";
     document.querySelector("#studentPage main .card").scrollIntoView({
         behavior: "smooth",
         block: "start"
@@ -355,17 +349,16 @@ function addStudent() {
 }
 
 
-// EDIT STUDENT
+// EDIT
 function editStudent() {
-    let index = document.getElementById("studentSelect").value;
+    const index = document.getElementById("studentSelect").value;
 
     if (index === "") {
         alert("Please select a student!");
         return;
     }
 
-    let student = students[Number(index)];
-
+    const student = students[Number(index)];
     editingStudentIndex = Number(index);
 
     document.getElementById("studentName").value = student.name;
@@ -389,124 +382,264 @@ function cancelEdit() {
 }
 
 
-// DELETE STUDENT
+// DELETE
 function deleteStudent() {
-    let index = document.getElementById("studentSelect").value;
+    const index = document.getElementById("studentSelect").value;
 
     if (index === "") {
         alert("Please select a student!");
         return;
     }
 
-    let student = students[Number(index)];
+    const student = students[Number(index)];
 
-    let confirmDelete = confirm(
-        "Are you sure you want to delete " + student.name + "?"
-    );
-
-    if (!confirmDelete) {
-        return;
-    }
+    if (!confirm("Delete " + student.name + "?")) return;
 
     students.splice(Number(index), 1);
 
     clearStudentForm();
-    refreshDropdown();
-
     document.getElementById("resultArea").classList.add("hidden");
-    document.getElementById("studentSelect").value = "";
+
+    refreshDropdown();
 
     alert("Student Deleted Successfully!");
 }
 
 
-// SHOW OVERALL STUDENT RANK
+// OVERALL RANK TABLE
 function showOverallRank() {
     calculateRanks();
 
-    let sortedStudents = [...students].sort(
+    const sorted = [...students].sort(
         (a, b) => calculateTotal(b) - calculateTotal(a)
     );
 
-    let table = document.getElementById("overallRankTable");
-    let area = document.getElementById("overallRankArea");
-
+    const table = document.getElementById("overallRankTable");
     table.innerHTML = "";
 
-    sortedStudents.forEach(student => {
-        let total = calculateTotal(student);
-        let percentage = (total / 300) * 100;
-        let pass = student.marks.every(mark => mark >= 35);
+    sorted.forEach(student => {
+        const total = calculateTotal(student);
+        const percentage = total / 300 * 100;
+        const pass = student.marks.every(mark => Number(mark) >= 35);
 
-        let row = table.insertRow();
-
-        row.insertCell(0).textContent = student.rank;
-        row.insertCell(1).textContent = student.name;
-        row.insertCell(2).textContent = student.regno;
-        row.insertCell(3).textContent = student.marks[0];
-        row.insertCell(4).textContent = student.marks[1];
-        row.insertCell(5).textContent = student.marks[2];
-        row.insertCell(6).textContent = total + "/300";
-        row.insertCell(7).textContent = percentage.toFixed(2) + "%";
-        row.insertCell(8).textContent = pass ? "PASS" : "FAIL";
+        const row = table.insertRow();
+        [
+            student.rank,
+            student.name,
+            student.regno,
+            student.marks[0],
+            student.marks[1],
+            student.marks[2],
+            total + "/300",
+            percentage.toFixed(2) + "%",
+            pass ? "PASS" : "FAIL"
+        ].forEach(value => {
+            row.insertCell().textContent = value;
+        });
     });
 
-    area.classList.remove("hidden");
+    document.getElementById("overallRankArea").classList.remove("hidden");
     saveStudents();
 }
 
 
-// SHARE RESULT THROUGH EMAIL
+// OVERALL RANK TEXT FOR SHARING
+function getOverallRankText() {
+    calculateRanks();
+
+    const sorted = [...students].sort(
+        (a, b) => calculateTotal(b) - calculateTotal(a)
+    );
+
+    let text = "SRNMPC - Overall Student Rank List\n";
+    text += "Department of Computer Science\n\n";
+
+    sorted.forEach(student => {
+        const total = calculateTotal(student);
+        const percentage = (total / 300 * 100).toFixed(2);
+        const pass = student.marks.every(mark => Number(mark) >= 35);
+
+        text += `Rank: ${student.rank}\n`;
+        text += `Name: ${student.name}\n`;
+        text += `Register Number: ${student.regno}\n`;
+        text += `5G: ${student.marks[0]}\n`;
+        text += `Data Science: ${student.marks[1]}\n`;
+        text += `Project: ${student.marks[2]}\n`;
+        text += `Total: ${total}/300\n`;
+        text += `Percentage: ${percentage}%\n`;
+        text += `Result: ${pass ? "PASS" : "FAIL"}\n\n`;
+    });
+
+    return text;
+}
+
+
+// SHARE OVERALL RANK WHATSAPP
+function shareOverallWhatsApp() {
+    const text = getOverallRankText();
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+}
+
+
+// SHARE OVERALL RANK EMAIL
+function shareOverallEmail() {
+    const text = getOverallRankText();
+
+    const url = "mailto:?subject=" +
+        encodeURIComponent("Overall Student Rank List") +
+        "&body=" + encodeURIComponent(text);
+
+    window.location.href = url;
+}
+
+
+// DOWNLOAD CSV
+function downloadOverallRankCSV() {
+    calculateRanks();
+
+    const sorted = [...students].sort(
+        (a, b) => calculateTotal(b) - calculateTotal(a)
+    );
+
+    let csv = "Rank,Student Name,Register Number,5G,Data Science,Project,Total,Percentage,Result\n";
+
+    sorted.forEach(student => {
+        const total = calculateTotal(student);
+        const percentage = (total / 300 * 100).toFixed(2);
+        const pass = student.marks.every(mark => Number(mark) >= 35);
+
+        const row = [
+            student.rank,
+            student.name,
+            student.regno,
+            ...student.marks,
+            total,
+            percentage + "%",
+            pass ? "PASS" : "FAIL"
+        ];
+
+        csv += row.map(value => `"${String(value).replace(/"/g, '""')}"`).join(",") + "\n";
+    });
+
+    const blob = new Blob(["\uFEFF" + csv], {
+        type: "text/csv;charset=utf-8;"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "Overall_Student_Rank_List.csv";
+    link.click();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+
+// DOWNLOAD PDF
+function downloadOverallRankPDF() {
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+        alert("PDF library could not load. Check your internet connection and refresh the page.");
+        return;
+    }
+
+    calculateRanks();
+
+    const sorted = [...students].sort(
+        (a, b) => calculateTotal(b) - calculateTotal(a)
+    );
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ orientation: "landscape" });
+
+    doc.setFontSize(15);
+    doc.text("SRNMPC - Overall Student Rank List", 14, 15);
+
+    const rows = sorted.map(student => {
+        const total = calculateTotal(student);
+        const percentage = (total / 300 * 100).toFixed(2);
+        const pass = student.marks.every(mark => Number(mark) >= 35);
+
+        return [
+            student.rank,
+            student.name,
+            student.regno,
+            student.marks[0],
+            student.marks[1],
+            student.marks[2],
+            total + "/300",
+            percentage + "%",
+            pass ? "PASS" : "FAIL"
+        ];
+    });
+
+    if (typeof doc.autoTable !== "function") {
+        alert("PDF table plugin is not loaded. Refresh the page and try again.");
+        return;
+    }
+
+    doc.autoTable({
+        startY: 23,
+        head: [[
+            "Rank", "Student Name", "Register No",
+            "5G", "Data Science", "Project",
+            "Total", "Percentage", "Result"
+        ]],
+        body: rows,
+        styles: { fontSize: 8 }
+    });
+
+    doc.save("Overall_Student_Rank_List.pdf");
+}
+
+
+// SHARE INDIVIDUAL EMAIL
 function shareEmail() {
-    let email = document.getElementById("email").value.trim();
-    let index = document.getElementById("studentSelect").value;
+    const email = document.getElementById("email").value.trim();
+    const index = document.getElementById("studentSelect").value;
 
     if (index === "") {
         alert("Please select a student!");
         return;
     }
 
-    if (email === "") {
+    if (!email) {
         alert("Please enter email address!");
         return;
     }
 
     calculateRanks();
 
-    let student = students[Number(index)];
-    let total = calculateTotal(student);
-    let percentage = (total / 300) * 100;
-    let pass = student.marks.every(mark => mark >= 35);
+    const student = students[Number(index)];
+    const total = calculateTotal(student);
+    const percentage = (total / 300 * 100).toFixed(2);
+    const pass = student.marks.every(mark => Number(mark) >= 35);
 
-    let message = "";
-    message += "Sri S. Ramasamy Naidu Memorial Polytechnic College, Sattur\n";
-    message += "Department of Computer Science\n";
-    message += "Student Mark & Rank Report\n\n";
-    message += "Student Name: " + student.name + "\n";
-    message += "Register Number: " + student.regno + "\n\n";
+    let message = "SRNMPC Student Result\n\n";
+    message += "Name: " + student.name + "\n";
+    message += "Register Number: " + student.regno + "\n";
 
     subjects.forEach((subject, i) => {
         message += subject + ": " + student.marks[i] + "/100\n";
     });
 
-    message += "\nTotal Marks: " + total + "/300\n";
-    message += "Percentage: " + percentage.toFixed(2) + "%\n";
+    message += "\nTotal: " + total + "/300\n";
+    message += "Percentage: " + percentage + "%\n";
     message += "Rank: " + student.rank + "\n";
     message += "Result: " + (pass ? "PASS" : "FAIL");
 
-    let gmailURL =
-        "https://mail.google.com/mail/?view=cm&fs=1" +
+    const url = "https://mail.google.com/mail/?view=cm&fs=1" +
         "&to=" + encodeURIComponent(email) +
         "&su=" + encodeURIComponent("Student Result - " + student.name) +
         "&body=" + encodeURIComponent(message);
 
-    window.open(gmailURL, "_blank");
+    window.open(url, "_blank");
 }
 
 
-// SHARE RESULT THROUGH WHATSAPP
+// SHARE INDIVIDUAL WHATSAPP
 function shareWhatsApp() {
-    let index = document.getElementById("studentSelect").value;
+    const index = document.getElementById("studentSelect").value;
 
     if (index === "") {
         alert("Please select a student!");
@@ -515,32 +648,29 @@ function shareWhatsApp() {
 
     calculateRanks();
 
-    let student = students[Number(index)];
-    let total = calculateTotal(student);
-    let percentage = (total / 300) * 100;
-    let pass = student.marks.every(mark => mark >= 35);
+    const student = students[Number(index)];
+    const total = calculateTotal(student);
+    const percentage = (total / 300 * 100).toFixed(2);
+    const pass = student.marks.every(mark => Number(mark) >= 35);
 
-    let message = "";
-    message += "*Sri S. Ramasamy Naidu Memorial Polytechnic College*\n";
-    message += "*Department of Computer Science*\n";
-    message += "*Student Mark Report*\n\n";
-    message += "Student Name: " + student.name + "\n";
-    message += "Register Number: " + student.regno + "\n\n";
+    let message = "*SRNMPC Student Result*\n\n";
+    message += "Name: " + student.name + "\n";
+    message += "Register Number: " + student.regno + "\n";
 
     subjects.forEach((subject, i) => {
         message += subject + ": " + student.marks[i] + "/100\n";
     });
 
     message += "\nTotal: " + total + "/300\n";
-    message += "Percentage: " + percentage.toFixed(2) + "%\n";
+    message += "Percentage: " + percentage + "%\n";
     message += "Rank: " + student.rank + "\n";
     message += "Result: " + (pass ? "PASS" : "FAIL");
 
-    let whatsappURL = "https://wa.me/?text=" + encodeURIComponent(message);
-
-    window.open(whatsappURL, "_blank");
+    window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank");
 }
 
 
 // INITIAL LOAD
+calculateRanks();
+saveStudents();
 refreshDropdown();
