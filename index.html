@@ -4,161 +4,307 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>SRNMPC Student Academic Portal</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <!-- LOGIN PAGE -->
+
 <div id="loginPage" class="page auth-page">
 
+    <!-- LEFT SIDE COLLEGE IMAGE -->
+
     <div class="auth-left">
-        <img src="image.jpg" class="auth-bg" alt="College Photo">
+
+        <img src="image.jpg"
+             class="auth-bg"
+             alt="SRNMPC College">
+
         <div class="photo-title">
             <h1>SRNMPC Student</h1>
             <h1>Academic Portal</h1>
         </div>
+
     </div>
 
+
+    <!-- RIGHT SIDE LOGIN -->
+
     <div class="auth-right">
+
         <div class="auth-card">
 
+            <!-- LOGIN TABS -->
+
             <div class="tabs">
-                <button class="tab active" onclick="showTab('signin')">Sign In</button>
-                <button class="tab" onclick="showTab('signup')">Create Account</button>
-                <button class="tab" onclick="showTab('reset')">Reset Password</button>
+
+                <button class="tab active"
+                    onclick="showTab('signin')">
+                    Sign In
+                </button>
+
+                <button class="tab"
+                    onclick="showTab('signup')">
+                    Create Account
+                </button>
+
+                <button class="tab"
+                    onclick="showTab('reset')">
+                    Reset Password
+                </button>
+
             </div>
 
-            <!-- SIGN IN -->
+
+            <!-- SIGN IN FORM -->
+
             <div id="signinForm" class="auth-form">
+
                 <h2>Student Sign In</h2>
-                <p>Enter your username and password to access your marks dashboard.</p>
+
+                <p>
+                    Enter your unique username and password
+                    to access your marks dashboard.
+                </p>
 
                 <label>Username</label>
-                <input type="text" id="username" placeholder="Enter username">
+
+                <input type="text"
+                       id="username"
+                       placeholder="e.g. jerry">
 
                 <label>Password</label>
+
                 <div class="password-box">
-                    <input type="password" id="password" placeholder="Enter password">
-                    <button type="button" onclick="togglePassword('password')">👁</button>
+
+                    <input type="password"
+                           id="password"
+                           placeholder="Enter your password">
+
+                    <button type="button"
+                        onclick="togglePassword('password')">
+                        👁
+                    </button>
+
                 </div>
 
-                <button class="main-btn" onclick="login()">🔒 Sign In to Dashboard</button>
+                <button class="main-btn"
+                    onclick="login()">
+                    🔒 Sign In to Dashboard
+                </button>
 
                 <div class="demo-box">
-                    <span>Demo account: <b>admin</b></span>
-                    <button onclick="fillDemo()">Fill Demo Credentials</button>
+
+                    <span>
+                        Demo account: <b>admin</b>
+                    </span>
+
+                    <button onclick="fillDemo()">
+                        Fill Demo Credentials
+                    </button>
+
                 </div>
+
             </div>
 
-            <!-- CREATE ACCOUNT -->
+
+            <!-- CREATE ACCOUNT FORM -->
+
             <div id="signupForm" class="auth-form hidden">
+
                 <h2>Create Student Account</h2>
+
                 <p>Create your username and password.</p>
 
                 <label>Username</label>
-                <input type="text" id="newUsername" placeholder="Create username">
+
+                <input type="text"
+                       id="newUsername"
+                       placeholder="Create username">
 
                 <label>Password</label>
-                <input type="password" id="newUserPassword" placeholder="Create password">
+
+                <input type="password"
+                       id="newUserPassword"
+                       placeholder="Create password">
 
                 <label>Confirm Password</label>
-                <input type="password" id="confirmUserPassword" placeholder="Confirm password">
 
-                <button class="main-btn" onclick="createAccount()">Create Account</button>
+                <input type="password"
+                       id="confirmUserPassword"
+                       placeholder="Confirm password">
+
+                <button class="main-btn"
+                    onclick="createAccount()">
+                    Create Account
+                </button>
+
             </div>
 
-            <!-- RESET PASSWORD -->
+
+            <!-- RESET PASSWORD FORM -->
+
             <div id="resetForm" class="auth-form hidden">
+
                 <h2>Reset Password</h2>
+
                 <p>Enter username and create a new password.</p>
 
                 <label>Username</label>
-                <input type="text" id="resetUsername" placeholder="Enter username">
+
+                <input type="text"
+                       id="resetUsername"
+                       placeholder="Enter username">
 
                 <label>New Password</label>
-                <input type="password" id="newPassword" placeholder="New password">
+
+                <input type="password"
+                       id="newPassword"
+                       placeholder="New password">
 
                 <label>Confirm Password</label>
-                <input type="password" id="confirmPassword" placeholder="Confirm password">
 
-                <button class="main-btn" onclick="resetPassword()">Reset Password</button>
+                <input type="password"
+                       id="confirmPassword"
+                       placeholder="Confirm password">
+
+                <button class="main-btn"
+                    onclick="resetPassword()">
+                    Reset Password
+                </button>
+
             </div>
 
         </div>
+
     </div>
+
 </div>
 
 
 <!-- STUDENT DASHBOARD -->
+
 <div id="studentPage" class="page hidden">
 
     <header>
-        <img src="image.jpg" class="header-photo" alt="College">
+
+        <img src="image.jpg"
+             class="header-photo"
+             alt="College">
 
         <div>
-            <h2>Sri S. Ramasamy Naidu Memorial Polytechnic College</h2>
+
+            <h2>
+                Sri S. Ramasamy Naidu Memorial Polytechnic College
+            </h2>
+
             <h3>Sattur - Department of Computer Science</h3>
+
             <h4>Student Mark & Rank Entry System</h4>
+
         </div>
 
-        <button class="logout-btn" onclick="logout()">Logout</button>
+        <button class="logout-btn"
+            onclick="logout()">
+            Logout
+        </button>
+
     </header>
+
 
     <main>
 
-        <!-- ADD / EDIT STUDENT -->
+        <!-- ADD STUDENT -->
+
         <section class="card">
+
             <h2>➕ Add New Student</h2>
 
             <label>Student Name</label>
-            <input type="text" id="studentName" placeholder="Enter Student Name">
+
+            <input type="text"
+                id="studentName"
+                placeholder="Enter Student Name">
 
             <label>Register Number</label>
-            <input type="text" id="regNo" placeholder="Enter Register Number">
+
+            <input type="text"
+                id="regNo"
+                placeholder="Enter Register Number">
 
             <h3>Subject Marks</h3>
 
             <label>5G</label>
-            <input type="number" id="mark1" placeholder="Enter 5G Marks" min="0" max="100">
+
+            <input type="number"
+                id="mark1"
+                placeholder="Enter 5G Marks"
+                min="0" max="100">
 
             <label>Data Science</label>
-            <input type="number" id="mark2" placeholder="Enter Data Science Marks" min="0" max="100">
+
+            <input type="number"
+                id="mark2"
+                placeholder="Enter Data Science Marks"
+                min="0" max="100">
 
             <label>Project</label>
-            <input type="number" id="mark3" placeholder="Enter Project Marks" min="0" max="100">
 
-            <button class="main-btn" id="addStudentBtn" onclick="addStudent()">
+            <input type="number"
+                id="mark3"
+                placeholder="Enter Project Marks"
+                min="0" max="100">
+
+            <button class="main-btn"
+                id="addStudentBtn"
+                onclick="addStudent()">
                 ➕ Add Student
             </button>
 
-            <button class="main-btn cancel-btn" onclick="cancelEdit()">
+            <button class="main-btn cancel-btn"
+                onclick="cancelEdit()">
                 Cancel / Clear
             </button>
+
         </section>
 
 
         <!-- STUDENT RESULT -->
+
         <section class="card">
+
             <h2>📋 Student Result</h2>
 
             <label>Select Student</label>
-            <select id="studentSelect" onchange="displayStudent()">
+
+            <select id="studentSelect"
+                onchange="displayStudent()">
+
                 <option value="">Select Student</option>
+
             </select>
 
             <div id="resultArea" class="hidden">
+
                 <h3 id="resultName"></h3>
+
                 <p id="resultReg"></p>
 
                 <table>
+
                     <thead>
                         <tr>
                             <th>Subject</th>
                             <th>Marks</th>
                         </tr>
                     </thead>
+
                     <tbody id="marksTable"></tbody>
+
                 </table>
 
                 <h3 id="total"></h3>
@@ -169,34 +315,57 @@
                 <hr>
 
                 <label>Email Address</label>
-                <input type="email" id="email" placeholder="Enter Email Address">
 
-                <button class="main-btn" onclick="shareEmail()">📧 Share Result via Email</button>
+                <input type="email"
+                    id="email"
+                    placeholder="Enter Email Address">
 
-                <button class="main-btn whatsapp-btn" onclick="shareWhatsApp()">
+                <button class="main-btn"
+                    onclick="shareEmail()">
+                    📧 Share Result via Email
+                </button>
+
+                <button class="main-btn whatsapp-btn"
+                    onclick="shareWhatsApp()">
                     🟢 Share Result via WhatsApp
                 </button>
 
-                <button class="main-btn edit-btn" onclick="editStudent()">✏️ Edit Student</button>
+                <button class="main-btn edit-btn"
+                    onclick="editStudent()">
+                    ✏️ Edit Student
+                </button>
 
-                <button class="main-btn delete-btn" onclick="deleteStudent()">🗑️ Delete Student</button>
+                <button class="main-btn delete-btn"
+                    onclick="deleteStudent()">
+                    🗑️ Delete Student
+                </button>
+
             </div>
+
         </section>
 
 
-        <!-- OVERALL RANK -->
-        <section class="card">
-            <h2>🏆 Overall Student Ranking</h2>
-            <p>View the overall rank list of all students.</p>
+        <!-- OVERALL STUDENT RANK -->
 
-            <button class="main-btn" onclick="showOverallRank()">
+        <section class="card">
+
+            <h2>🏆 Overall Student Ranking</h2>
+
+            <p>
+                View the overall rank list of all students.
+            </p>
+
+            <button class="main-btn"
+                onclick="showOverallRank()">
                 🏆 View Overall Student Rank
             </button>
 
             <div id="overallRankArea" class="hidden">
+
                 <h3>Overall Rank List</h3>
 
                 <table id="overallRankTableElement">
+
                     <thead>
                         <tr>
                             <th>Rank</th>
@@ -210,38 +379,56 @@
                             <th>Result</th>
                         </tr>
                     </thead>
+
                     <tbody id="overallRankTable"></tbody>
+
                 </table>
 
-                <!-- OVERALL RANK SHARE BUTTONS -->
+
+                <!-- SHARE RANK -->
+
                 <div class="share-rank-buttons">
-                    <button class="main-btn whatsapp-btn" onclick="shareOverallWhatsApp()">
+
+                    <button class="main-btn whatsapp-btn"
+                        onclick="shareOverallWhatsApp()">
                         🟢 Share Overall Rank on WhatsApp
                     </button>
 
-                    <button class="main-btn" onclick="shareOverallEmail()">
+                    <button class="main-btn"
+                        onclick="shareOverallEmail()">
                         📧 Share Overall Rank by Email
                     </button>
 
-                    <button class="main-btn" onclick="downloadOverallRankCSV()">
+                    <button class="main-btn"
+                        onclick="downloadOverallRankCSV()">
                         📊 Download Rank List CSV
                     </button>
 
-                    <button class="main-btn" onclick="downloadOverallRankPDF()">
+                    <button class="main-btn"
+                        onclick="downloadOverallRankPDF()">
                         📄 Download Rank List PDF
                     </button>
+
                 </div>
+
             </div>
+
         </section>
 
     </main>
+
 </div>
 
+
 <!-- PDF LIBRARIES -->
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 
-<!-- YOUR JAVASCRIPT -->
+
+<!-- JAVASCRIPT -->
+
 <script src="script.js"></script>
 
 </body>
