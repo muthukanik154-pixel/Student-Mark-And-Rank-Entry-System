@@ -538,3 +538,22 @@ tr:hover {
         grid-template-columns: 1fr !important;
     }
 }
+.college-header {
+    background: linear-gradient(135deg, #dbeafe, #93c5fd);
+    border: 2px solid #3b82f6;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.college-header h2 {
+    color: #12345a;
+}
+
+.college-header h3 {
+    color: #1e40af;
+}
+
+.college-header h4 {
+    color: #263b53;
+}
